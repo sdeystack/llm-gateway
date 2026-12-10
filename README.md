@@ -88,13 +88,13 @@ Force the primary mock provider to fail and watch the backup serve:
 
 \# bash / zsh
 
-MOCK\_FAILING\_PROVIDERS=mock-primary docker compose up -d
+MOCK\_FAILING\_PROVIDERS=mock-primary docker compose up -d --force-recreate gateway
 
 \# PowerShell
 
 $env:MOCK\_FAILING\_PROVIDERS = "mock-primary"
 
-docker compose up -d
+docker compose up -d --force-recreate gateway
 
 Repeat the request: "provider" is now "mock-backup", and the
 
@@ -230,7 +230,7 @@ OPENAI\_COMPATIBLE\_API\_KEY=sk-... \\
 
 OPENAI\_COMPATIBLE\_MODEL=gpt-4o-mini \\
 
-docker compose up -d
+docker compose up -d --force-recreate gateway
 
 \# PowerShell
 
@@ -242,7 +242,7 @@ $env:OPENAI\_COMPATIBLE\_API\_KEY = "sk-..."
 
 $env:OPENAI\_COMPATIBLE\_MODEL = "gpt-4o-mini"
 
-docker compose up -d
+docker compose up -d --force-recreate gateway
 
 The mock backup stays in the chain as a last-resort fallback; remove
 
