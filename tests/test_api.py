@@ -86,3 +86,11 @@ def test_budget_exceeded(monkeypatch):
     budgets.record_usage(team, 6)
     response = client.post("/v1/chat/completions", json=PAYLOAD, headers=headers)
     assert response.status_code == 402
+
+
+
+
+def test_metrics_endpoint():
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "llm_gateway_requests_total" in response.text
